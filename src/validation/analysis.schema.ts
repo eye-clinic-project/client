@@ -14,6 +14,7 @@ export const createAnalysisSchema = z
   .object({
     patientId: z.string().min(1, vm("patientRequired")),
     eye: z.enum(["left", "right", "unknown"]),
+    mode: z.enum(["full", "stage1", "stage2"]),
     capturedAt: z
       .string()
       .refine(
@@ -42,6 +43,7 @@ export const createAnalysisSchema = z
     body.set("image", value.image[0])
     body.set("patientId", value.patientId)
     body.set("eye", value.eye)
+    body.set("mode", value.mode)
     if (value.notes) body.set("notes", value.notes)
     if (value.capturedAt)
       body.set("capturedAt", new Date(value.capturedAt).toISOString())

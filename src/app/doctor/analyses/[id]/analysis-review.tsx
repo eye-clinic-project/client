@@ -18,7 +18,6 @@ import { toast } from "sonner"
 import { StatusChip } from "@/components/common/status-chip"
 import { UserAvatar } from "@/components/common/user-avatar"
 import { ConfirmDialog } from "@/components/page/confirm-dialog"
-import { Panel } from "@/components/page/panel"
 import { ErrorState } from "@/components/page/states"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -37,6 +36,7 @@ import { HistoryPanel } from "./history-panel"
 import { ImagePanel } from "./image-panel"
 import { ReviewForm } from "./review-form"
 import { Stage1Panel } from "./stage1-panel"
+import { Stage2Panel } from "./stage2-panel"
 
 export function AnalysisReview({ id }: { id: string }) {
   const t = useTranslations("analyses.review")
@@ -107,6 +107,9 @@ export function AnalysisReview({ id }: { id: string }) {
               {review && (
                 <StatusChip tone={review.tone}>{review.label}</StatusChip>
               )}
+              <StatusChip tone="neutral">
+                {t(`modes.${analysis.mode ?? "full"}`)}
+              </StatusChip>
             </div>
             <p className="text-sm text-subtle">{meta.join(" · ")}</p>
           </div>
@@ -167,13 +170,7 @@ export function AnalysisReview({ id }: { id: string }) {
         <ImagePanel analysis={analysis} />
         <div className="flex min-w-0 flex-col gap-6">
           <Stage1Panel analysis={analysis} />
-          <Panel title={t("stage2")}>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {analysis.stage2.available && analysis.stage2.label
-                ? t("stage2Predicted", { label: analysis.stage2.label })
-                : t("stage2Missing")}
-            </p>
-          </Panel>
+          <Stage2Panel analysis={analysis} />
           {analysis.status === "completed" && (
             <ReviewForm
               analysis={analysis}

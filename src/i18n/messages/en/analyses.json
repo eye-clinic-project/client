@@ -28,7 +28,7 @@
   "unknownPatient": "Patient removed",
   "create": {
     "title": "New analysis",
-    "lead": "Upload a fundus photo for stage 1 screening.",
+    "lead": "Upload a fundus photo and choose which AI stages to run.",
     "section": "Image and details",
     "patient": "Patient",
     "patientSearch": "Search your patients",
@@ -51,12 +51,26 @@
     "offline": "Offline",
     "mock": "Demo mode",
     "model": "Model {version}",
-    "stage2Missing": "Stage 2 grading is not deployed yet",
     "queue": "Your queue",
     "allAnalyses": "All analyses",
     "queueEmpty": "Nothing in the queue.",
     "nextTitle": "What happens next",
-    "nextBody": "The image is queued and analysed in the background. You get a notification when the result is ready, then you review it and write the report."
+    "nextBody": "The image is queued and analysed in the background. You get a notification when the result is ready, then you review it and write the report.",
+    "mode": "AI analysis",
+    "modes": {
+      "full": {
+        "title": "Full (Stage 1 + 2)",
+        "hint": "Screen for 8 conditions, then grade DR severity when DR is found."
+      },
+      "stage1": {
+        "title": "Stage 1 only",
+        "hint": "Screen for 8 conditions (DR, glaucoma, cataract…). No severity grade."
+      },
+      "stage2": {
+        "title": "Stage 2 only",
+        "hint": "Grade DR severity (0–4) directly. Use when DR is already known."
+      }
+    }
   },
   "review": {
     "awaiting": "Awaiting review",
@@ -94,7 +108,7 @@
     "inProgress": "The AI model is still analysing this image. This page updates by itself.",
     "failed": "The analysis failed",
     "stage2": "Stage 2 · severity grade",
-    "stage2Missing": "The grading model is not deployed yet. Choose the confirmed grade in your review below; it is what the report shows.",
+    "stage2Missing": "The grading model did not return a grade (it may be unavailable). Choose the confirmed grade in your review below; it is what the report shows.",
     "stage2Predicted": "Predicted grade: {label}",
     "yourReview": "Your review",
     "locked": "Locked once the report is sent",
@@ -126,7 +140,15 @@
       "failed": "Analysis failed"
     },
     "defaultReportTitle": "Diabetic retinopathy screening — {eye}",
-    "notSaved": "Save the review first."
+    "notSaved": "Save the review first.",
+    "modes": {
+      "full": "Full analysis",
+      "stage1": "Stage 1 only",
+      "stage2": "Stage 2 only"
+    },
+    "stage1Skipped": "Not run: you asked for the DR severity grade only (Stage 2).",
+    "stage2NotRequested": "Not run: you asked for screening only (Stage 1). Choose the confirmed grade in your review below.",
+    "stage2NoDr": "Not run: Stage 1 found no DR, so there was nothing to grade."
   },
   "ai": {
     "title": "AI service",

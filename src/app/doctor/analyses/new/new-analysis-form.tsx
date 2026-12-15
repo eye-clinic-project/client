@@ -1,8 +1,8 @@
 "use client"
 
 /**
- * Upload a fundus image for a patient: pick patient (searchable), eye, capture
- * date, notes and the image. The analysis is queued and processed in the background.
+ * Upload a fundus image for a patient: pick patient (searchable), eye, which AI
+ * stages to run, capture date, notes and the image. The analysis is queued and processed in the background.
  * A sidebar shows AI status and the current queue.
  */
 
@@ -35,6 +35,8 @@ import {
 import { AnalysisSidebar } from "./analysis-sidebar"
 import { PatientPicker } from "./patient-picker"
 
+const MODES = ["full", "stage1", "stage2"] as const
+
 export function NewAnalysisForm({
   initialPatientId,
 }: {
@@ -51,6 +53,7 @@ export function NewAnalysisForm({
     defaultValues: {
       patientId: initialPatientId,
       eye: "left",
+      mode: "full",
       capturedAt: "",
       notes: "",
       image: [],
@@ -112,6 +115,47 @@ export function NewAnalysisForm({
                         )}
                       >
                         {t(eye)}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+            />
+            <Controller
+              control={form.control}
+              name="mode"
+              render={({ field }) => (
+                <fieldset className="flex flex-col gap-1.5">
+                  <legend className="mb-1.5 text-sm font-medium">
+                    {t("mode")}
+                  </legend>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {MODES.map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        aria-pressed={field.value === mode}
+                        onClick={() => field.onChange(mode)}
+                        className={cn(
+                          "flex min-h-11 flex-col items-start gap-1 px-3 py-2.5 text-start",
+                          field.value === mode
+                            ? "border-2 border-brand bg-brand-soft"
+                            : "border border-border bg-background"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "text-sm font-semibold",
+                            field.value === mode
+                              ? "text-brand-strong"
+                              : "text-foreground"
+                          )}
+                        >
+                          {t(`modes.${mode}.title`)}
+                        </span>
+                        <span className="text-xs leading-snug text-muted-foreground">
+                          {t(`modes.${mode}.hint`)}
+                        </span>
                       </button>
                     ))}
                   </div>

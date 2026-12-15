@@ -64,7 +64,6 @@ export function AnalysisSidebar() {
             <li dir="auto">{t("model", { version: health.modelVersion })}</li>
           )}
           {health?.error && <li className="text-danger">{health.error}</li>}
-          <li>{t("stage2Missing")}</li>
         </ul>
       </Panel>
       <Panel

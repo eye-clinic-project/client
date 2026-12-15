@@ -36,6 +36,14 @@ export function Stage1Panel({ analysis }: { analysis: Analysis }) {
     )
   }
 
+  if (analysis.mode === "stage2") {
+    return (
+      <Panel title={t("stage1")}>
+        <p className="text-sm text-muted-foreground">{t("stage1Skipped")}</p>
+      </Panel>
+    )
+  }
+
   const confidence = analysis.stage1.confidence ?? 0
   const drFinding = analysis.stage1.findings.find(
     (finding) => finding.code === "D"

@@ -83,7 +83,9 @@
     "queued": "في الانتظار",
     "queuedDetail": "بانتظار توفر وحدة تحليل",
     "noDrOther": "لا اعتلال · نتائج أخرى",
-    "noDrUnsure": "لا اعتلال · غير حاسم"
+    "noDrUnsure": "لا اعتلال · غير حاسم",
+    "gradeOnly": "الدرجة: {label}",
+    "gradeMissing": "لم تُرجَع درجة"
   },
   "drLevel": {
     "0": "لا يوجد اعتلال",
