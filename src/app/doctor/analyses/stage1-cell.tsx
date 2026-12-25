@@ -96,6 +96,23 @@ export function Stage1Cell({ analysis }: { analysis: Analysis }) {
           {summary.label}
         </span>
         {analysis.isMock && <StatusChip tone="neutral">{t("mock")}</StatusChip>}
+        {analysis.stage2.predictedLevel !== null && (
+          <StatusChip
+            tone={
+              analysis.stage2.predictedLevel >= 2
+                ? "danger"
+                : analysis.stage2.predictedLevel === 1
+                  ? "warning"
+                  : "success"
+            }
+          >
+            {labels.level(analysis.stage2.predictedLevel)}
+          </StatusChip>
+        )}
+        {(analysis.stage2.status === "pending" ||
+          analysis.stage2.status === "processing") && (
+          <StatusChip tone="info">{t("grading")}</StatusChip>
+        )}
       </span>
 
       {probability !== null && (

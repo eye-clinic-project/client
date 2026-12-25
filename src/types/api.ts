@@ -140,8 +140,6 @@ export interface Patient {
 }
 
 export type AnalysisStatus = "pending" | "processing" | "completed" | "failed"
-/** Stages the doctor asked for: both (Stage 2 runs when Stage 1 finds DR), Stage 1 only, or Stage 2 only. */
-export type AnalysisMode = "full" | "stage1" | "stage2"
 export type EyeSide = "left" | "right" | "unknown"
 /** Diabetic retinopathy grade: 0 none, 1 mild, 2 moderate, 3 severe, 4 proliferative. */
 export type DrLevel = 0 | 1 | 2 | 3 | 4
@@ -182,8 +180,6 @@ export interface Analysis {
     size: number
   } | null
   status: AnalysisStatus
-  /** With "stage2", every stage1 field is empty and the Grad-CAM is the Stage-2 one. */
-  mode: AnalysisMode
   stage1: {
     hasDR: boolean | null
     confidence: number | null
@@ -201,7 +197,15 @@ export interface Analysis {
     gradCamClass?: FindingCode | null
     findings: AnalysisFinding[]
   }
+  /** Runs only when the doctor sends the image to it after Stage 1 (POST /analysis/:id/stage2). */
   stage2: {
+    /** null = not requested yet. */
+    status: AnalysisStatus | null
+    error: string | null
+    /** Stage-2 heatmap at /analysis/:id/stage2/grad-cam. */
+    hasGradCam: boolean
+    modelVersion: string | null
+    completedAt: IsoDate | null
     available: boolean
     predictedLevel: DrLevel | null
     label: string | null

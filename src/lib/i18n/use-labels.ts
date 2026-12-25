@@ -121,26 +121,6 @@ export function useAnalysisLabels() {
             detail: t("stage1.processingDetail"),
             tone: "info",
           }
-        if (analysis.mode === "stage2") {
-          const level = analysis.stage2.predictedLevel
-          if (level === null)
-            return {
-              label: t("stage1.gradeMissing"),
-              detail: "",
-              tone: "warning",
-            }
-          const value = analysis.stage2.confidence
-          return {
-            label: t("stage1.gradeOnly", { label: t(`drLevelLong.${level}`) }),
-            detail:
-              value === null
-                ? ""
-                : t("confidence", {
-                    value: format.number(Math.round(value * 1000) / 10),
-                  }),
-            tone: level >= 2 ? "danger" : level === 1 ? "warning" : "success",
-          }
-        }
         const confidence = analysis.stage1.confidence
         const detail =
           confidence === null

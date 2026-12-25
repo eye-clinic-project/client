@@ -12,7 +12,7 @@ import { ExternalLinkIcon, RotateCcwIcon, Trash2Icon } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 import { StatusChip } from "@/components/common/status-chip"
@@ -51,9 +51,12 @@ export function AnalysisReview({ id }: { id: string }) {
     refetch,
   } = useGetAnalysisQuery(id)
   const running =
-    analysis?.status === "pending" || analysis?.status === "processing"
+    analysis?.status === "pending" ||
+    analysis?.status === "processing" ||
+    analysis?.stage2.status === "pending" ||
+    analysis?.stage2.status === "processing"
   // Same query, second subscription with polling: refresh every 5 s only while
-  // the analysis is still queued/processing. Both share one cache entry.
+  // Stage 1 or Stage 2 is still queued/processing. Both share one cache entry.
   useGetAnalysisQuery(id, { skip: !running, pollingInterval: 5_000 })
   // The analysis only carries the user; find their patient record to list their reports.
   const { patient } = usePatientByUser(analysis?.patient)
@@ -64,12 +67,27 @@ export function AnalysisReview({ id }: { id: string }) {
   const [retry, { isLoading: retrying }] = useRetryAnalysisMutation()
   const [remove, { isLoading: removing }] = useDeleteAnalysisMutation()
   const [confirming, setConfirming] = useState(false)
+  // After Stage 1 the doctor either sends the image to Stage 2 or skips it and
+  // writes the report. The review form opens once one of those is done.
+  const [skippedStage2, setSkippedStage2] = useState(false)
+  useEffect(() => {
+    if (skippedStage2)
+      document
+        .getElementById("review")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }, [skippedStage2])
 
   if (isLoading) return <Skeleton className="h-96 w-full rounded-none" />
   if (isError || !analysis) return <ErrorState onRetry={refetch} />
 
   const report =
     reports?.docs.find((item) => item.analysis === analysis._id) ?? null
+  const showReview =
+    analysis.status === "completed" &&
+    (analysis.stage2.status === "completed" ||
+      skippedStage2 ||
+      analysis.reviewedAt !== null ||
+      report !== null)
   const status = labels.status(analysis)
   const review = labels.review(analysis)
   const age = ageFrom(patient?.dateOfBirth)
@@ -107,9 +125,6 @@ export function AnalysisReview({ id }: { id: string }) {
               {review && (
                 <StatusChip tone={review.tone}>{review.label}</StatusChip>
               )}
-              <StatusChip tone="neutral">
-                {t(`modes.${analysis.mode ?? "full"}`)}
-              </StatusChip>
             </div>
             <p className="text-sm text-subtle">{meta.join(" · ")}</p>
           </div>
@@ -170,8 +185,12 @@ export function AnalysisReview({ id }: { id: string }) {
         <ImagePanel analysis={analysis} />
         <div className="flex min-w-0 flex-col gap-6">
           <Stage1Panel analysis={analysis} />
-          <Stage2Panel analysis={analysis} />
-          {analysis.status === "completed" && (
+          <Stage2Panel
+            analysis={analysis}
+            reviewOpen={showReview}
+            onSkip={() => setSkippedStage2(true)}
+          />
+          {showReview && (
             <ReviewForm
               analysis={analysis}
               report={report}

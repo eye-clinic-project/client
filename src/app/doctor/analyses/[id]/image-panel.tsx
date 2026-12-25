@@ -10,15 +10,16 @@ import { useFormat } from "@/lib/i18n/use-labels"
 import { cn } from "@/lib/utils"
 import type { Analysis } from "@/types/api"
 
-/** Fundus image with an optional Grad-CAM overlay toggle. */
+/** Fundus image with the Stage-1 and Stage-2 Grad-CAM overlays, when there are any. */
 export function ImagePanel({ analysis }: { analysis: Analysis }) {
   const t = useTranslations("analyses.review")
   const tc = useTranslations("common")
   const format = useFormat()
-  const [view, setView] = useState<"original" | "cam">("original")
+  const [view, setView] = useState<"original" | "cam" | "cam2">("original")
   const showCam = view === "cam" && analysis.hasGradCam
+  const showCam2 = view === "cam2" && analysis.stage2.hasGradCam
   const toggle = (
-    value: "original" | "cam",
+    value: "original" | "cam" | "cam2",
     label: string,
     disabled = false
   ) => (
@@ -50,6 +51,7 @@ export function ImagePanel({ analysis }: { analysis: Analysis }) {
         >
           {toggle("original", t("original"))}
           {toggle("cam", t("gradCam"), !analysis.hasGradCam)}
+          {analysis.stage2.hasGradCam && toggle("cam2", t("gradCam2"))}
         </div>
       }
       bodyClassName="gap-4"
@@ -58,20 +60,24 @@ export function ImagePanel({ analysis }: { analysis: Analysis }) {
         <div className="flex aspect-square items-center justify-center bg-black">
           <ProtectedImage
             path={
-              showCam
-                ? `/analysis/${analysis._id}/grad-cam`
-                : `/analysis/${analysis._id}/image`
+              showCam2
+                ? `/analysis/${analysis._id}/stage2/grad-cam`
+                : showCam
+                  ? `/analysis/${analysis._id}/grad-cam`
+                  : `/analysis/${analysis._id}/image`
             }
-            alt={showCam ? t("gradCam") : t("image")}
+            alt={showCam2 ? t("gradCam2") : showCam ? t("gradCam") : t("image")}
             className="size-full"
           />
         </div>
         <figcaption className="text-xs text-subtle">
-          {showCam
-            ? t("gradCamCaption")
-            : analysis.hasGradCam
-              ? t("originalCaption")
-              : t("noGradCam")}
+          {showCam2
+            ? t("gradCam2Caption")
+            : showCam
+              ? t("gradCamCaption")
+              : analysis.hasGradCam
+                ? t("originalCaption")
+                : t("noGradCam")}
         </figcaption>
       </figure>
       <DetailList

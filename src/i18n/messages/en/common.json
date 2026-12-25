@@ -83,9 +83,7 @@
     "queued": "Queued",
     "queuedDetail": "Waiting for a free AI worker",
     "noDrOther": "No DR · other findings",
-    "noDrUnsure": "No DR · inconclusive",
-    "gradeOnly": "Grade: {label}",
-    "gradeMissing": "No grade returned"
+    "noDrUnsure": "No DR · inconclusive"
   },
   "drLevel": {
     "0": "No DR",

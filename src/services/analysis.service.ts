@@ -76,6 +76,15 @@ export const useRetryAnalysisMutation = defineMutation<Analysis | null, string>(
   }
 )
 
+// Send a completed analysis to Stage 2 (DR grading); also retries a failed Stage 2.
+export const useRequestStage2Mutation = defineMutation<Analysis, string>({
+  query: (id) => ({ url: `/analysis/${id}/stage2`, method: "POST" }),
+  invalidatesTags: (_result, id) => [
+    { type: "Analysis", id },
+    { type: "Analysis", id: "LIST" },
+  ],
+})
+
 export const useDeleteAnalysisMutation = defineMutation<void, string>({
   query: (id) => ({ url: `/analysis/${id}`, method: "DELETE" }),
   invalidatesTags: [{ type: "Analysis", id: "LIST" }],

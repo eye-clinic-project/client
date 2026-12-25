@@ -28,7 +28,7 @@
   "unknownPatient": "Patient removed",
   "create": {
     "title": "New analysis",
-    "lead": "Upload a fundus photo and choose which AI stages to run.",
+    "lead": "Upload a fundus photo for stage 1 screening.",
     "section": "Image and details",
     "patient": "Patient",
     "patientSearch": "Search your patients",
@@ -55,22 +55,7 @@
     "allAnalyses": "All analyses",
     "queueEmpty": "Nothing in the queue.",
     "nextTitle": "What happens next",
-    "nextBody": "The image is queued and analysed in the background. You get a notification when the result is ready, then you review it and write the report.",
-    "mode": "AI analysis",
-    "modes": {
-      "full": {
-        "title": "Full (Stage 1 + 2)",
-        "hint": "Screen for 8 conditions, then grade DR severity when DR is found."
-      },
-      "stage1": {
-        "title": "Stage 1 only",
-        "hint": "Screen for 8 conditions (DR, glaucoma, cataract…). No severity grade."
-      },
-      "stage2": {
-        "title": "Stage 2 only",
-        "hint": "Grade DR severity (0–4) directly. Use when DR is already known."
-      }
-    }
+    "nextBody": "The image is queued and analysed in the background. You get a notification when the result is ready, then you review it and write the report."
   },
   "review": {
     "awaiting": "Awaiting review",
@@ -108,7 +93,6 @@
     "inProgress": "The AI model is still analysing this image. This page updates by itself.",
     "failed": "The analysis failed",
     "stage2": "Stage 2 · severity grade",
-    "stage2Missing": "The grading model did not return a grade (it may be unavailable). Choose the confirmed grade in your review below; it is what the report shows.",
     "stage2Predicted": "Predicted grade: {label}",
     "yourReview": "Your review",
     "locked": "Locked once the report is sent",
@@ -141,14 +125,19 @@
     },
     "defaultReportTitle": "Diabetic retinopathy screening — {eye}",
     "notSaved": "Save the review first.",
-    "modes": {
-      "full": "Full analysis",
-      "stage1": "Stage 1 only",
-      "stage2": "Stage 2 only"
-    },
-    "stage1Skipped": "Not run: you asked for the DR severity grade only (Stage 2).",
-    "stage2NotRequested": "Not run: you asked for screening only (Stage 1). Choose the confirmed grade in your review below.",
-    "stage2NoDr": "Not run: Stage 1 found no DR, so there was nothing to grade."
+    "gradCam2": "Stage 2 Grad-CAM",
+    "gradCam2Caption": "Areas that drove the DR severity grade are highlighted in warm colours.",
+    "stage2AfterStage1": "Available once Stage 1 has finished.",
+    "stage2OfferDr": "Stage 1 found diabetic retinopathy. Send the image to Stage 2 to grade its severity (0–4), or skip it and create the report now.",
+    "stage2OfferNoDr": "Stage 1 found no diabetic retinopathy. Create the report now, or send the image to Stage 2 if you still want a severity grade.",
+    "stage2Send": "Send to Stage 2",
+    "stage2Retry": "Retry Stage 2",
+    "stage2Queued": "Sent to Stage 2 grading.",
+    "stage2Pending": "Queued for Stage 2 grading…",
+    "stage2Running": "Grading DR severity…",
+    "stage2Failed": "Stage 2 grading failed",
+    "stage2Confidence": "Confidence {value}",
+    "stage2Skip": "Skip Stage 2 · create report"
   },
   "ai": {
     "title": "AI service",
@@ -179,5 +168,6 @@
   "analysing": "Analysing…",
   "retry": "Retry",
   "retried": "The analysis was queued again.",
-  "attempts": "Attempt {count}"
+  "attempts": "Attempt {count}",
+  "grading": "Grading…"
 }
