@@ -265,7 +265,7 @@ function MyPatients({
 /** Search the whole system to assign an existing patient. */
 function FindPatients() {
   return (
-    <div className="pt-80">
+    <div>
       <PatientAssignCombobox />
     </div>
   )
