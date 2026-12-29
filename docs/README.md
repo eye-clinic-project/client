@@ -22,6 +22,7 @@ each subsystem, and last the recipes for everyday changes.
 | 7 | [i18n, theming & UI kit](./07-i18n-theming-ui.md) | next-intl (en/ar + RTL), dark mode, design tokens, shared components | 15 min |
 | 8 | [Recipes](./08-recipes.md) | Step-by-step: add an endpoint, a page, a form, a translation, a role | as needed |
 | 9 | [Conventions & maintenance](./09-conventions-and-maintenance.md) | Scripts, env vars, lint/format, Next.js 16 caveats, checklist, known gaps | 10 min |
+| 10 | [Rendering & caching](./10-rendering-and-caching.md) | Static shell, Suspense, `use cache`, what is kept between pages | 10 min |
 
 ## The 60-second version
 
@@ -38,13 +39,15 @@ Browser ──► proxy.ts (role gate) ──► app/<role>/layout.tsx (requireR
                                                       Backend REST API (:9090)
 ```
 
-- **Next.js 16 App Router**, React 19, TypeScript strict.
+- **Next.js 16.5 App Router** with Cache Components, React 19, TypeScript strict.
 - **Auth.js (next-auth v5)** keeps the backend's access/refresh tokens inside an
   encrypted JWT cookie. The browser never stores tokens in `localStorage`.
 - **The query hooks in `src/services/`** (fetch + a small Context-based cache) are the only way client code talks to the REST API.
 - **Socket.IO** for chat, **Firebase Cloud Messaging** for push.
 - **next-intl** with English and Arabic (RTL), chosen by a `language` cookie.
 - **Tailwind CSS v4 + shadcn/ui (Base UI)** for the interface.
+
+Every folder under `src/` also has its own `README.md` listing its files and what they do.
 
 ## Before you change anything
 

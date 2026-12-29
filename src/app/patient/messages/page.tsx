@@ -4,6 +4,7 @@
  */
 
 import { ChatView } from "@/components/chat/chat-view"
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { requireRole } from "@/lib/auth/require-role"
 import { pageMetadata } from "@/lib/i18n/metadata"
 import { single, type SearchParams } from "@/lib/search-params"
@@ -20,12 +21,14 @@ export default async function PatientMessagesPage({
     searchParams,
   ])
   return (
-    <ChatView
-      role="patient"
-      selfId={profile.id}
-      basePath="/patient/messages"
-      initialConversationId={single(params.c)}
-      startWithUserId={single(params.doctor) ?? single(params.with)}
-    />
+    <FreshOnVisit>
+      <ChatView
+        role="patient"
+        selfId={profile.id}
+        basePath="/patient/messages"
+        initialConversationId={single(params.c)}
+        startWithUserId={single(params.doctor) ?? single(params.with)}
+      />
+    </FreshOnVisit>
   )
 }

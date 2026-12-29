@@ -14,6 +14,8 @@ type MetaKey = keyof (typeof en)["meta"]
 export function pageMetadata(key: MetaKey) {
   return async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("meta")
-    return { title: t(key) }
+    // `absolute`: the root layout's title template is static English, so the
+    // localized app name is added here.
+    return { title: { absolute: `${t(key)} · ${t("title")}` } }
   }
 }

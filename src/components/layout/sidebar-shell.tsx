@@ -7,6 +7,7 @@
  */
 
 import { LogOutIcon, MenuIcon, XIcon, type LucideIcon } from "lucide-react"
+import type { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
@@ -21,7 +22,7 @@ import { cn } from "@/lib/utils"
 
 /** One sidebar link. `badge` shows a count (hidden when 0/undefined). */
 export interface ShellNavItem {
-  href: string
+  href: Route
   label: string
   icon: LucideIcon
   badge?: number
@@ -29,7 +30,7 @@ export interface ShellNavItem {
 }
 
 interface SidebarShellProps {
-  home: string
+  home: Route
   primary: ShellNavItem[]
   secondary?: ShellNavItem[]
   user: { name: string; subtitle: string; avatarUrl: string | null }

@@ -4,7 +4,8 @@
  * Client-side providers for the whole app, mounted once in app/layout.tsx.
  *
  * Order (outside → inside): SessionProvider → UiProvider → QueryProvider →
- * ChatProvider → ThemeProvider.
+ * ChatProvider. (ThemeProvider is outside, in app/layout.tsx, so the static
+ * shell is already themed.)
  * Also mounts SessionBridge (session ↔ tokenStore) and the toaster.
  */
 
@@ -12,7 +13,6 @@ import type { Session } from "next-auth"
 import { SessionProvider } from "next-auth/react"
 import { useEffect, useState, type ReactNode } from "react"
 
-import { ThemeProvider } from "@/components/providers/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { ChatProvider } from "@/contexts/chat-context"
 import { UiProvider } from "@/contexts/ui-context"
@@ -50,15 +50,13 @@ export function AppProviders({
       <UiProvider language={language}>
         <QueryProvider>
           <ChatProvider>
-            <ThemeProvider>
-              <SessionBridge />
-              {children}
-              <Toaster
-                position={language === "ar" ? "top-left" : "top-right"}
-                dir={language === "ar" ? "rtl" : "ltr"}
-                richColors
-              />
-            </ThemeProvider>
+            <SessionBridge />
+            {children}
+            <Toaster
+              position={language === "ar" ? "top-left" : "top-right"}
+              dir={language === "ar" ? "rtl" : "ltr"}
+              richColors
+            />
           </ChatProvider>
         </QueryProvider>
       </UiProvider>

@@ -1,20 +1,22 @@
 /** /reset-password?email=… — enter the emailed code and a new password. */
 
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { pageMetadata } from "@/lib/i18n/metadata"
+import { single, type SearchParams } from "@/lib/search-params"
 
-import { ResetPasswordForm } from "./reset-password-form"
+import { ResetPasswordForm } from "./_components/reset-password-form"
 
 export const generateMetadata = pageMetadata("resetPassword")
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 export default async function ResetPasswordPage({
   searchParams,
 }: {
   searchParams: SearchParams
 }) {
-  const { email } = await searchParams
+  const params = await searchParams
   return (
-    <ResetPasswordForm defaultEmail={typeof email === "string" ? email : ""} />
+    <FreshOnVisit>
+      <ResetPasswordForm defaultEmail={single(params.email) ?? ""} />
+    </FreshOnVisit>
   )
 }

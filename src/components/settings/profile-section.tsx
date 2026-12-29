@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { useTranslations } from "next-intl"
 import { useRef } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { UserAvatar } from "@/components/common/user-avatar"
@@ -47,6 +47,7 @@ export function ProfileSection({ me }: { me: User }) {
     resolver: zodResolver(profileSchema),
     defaultValues: { name: me.name, city: me.city },
   })
+  const formState = useFormState({ control: form.control })
 
   // Refresh the profile cached in the session cookie, then re-render server components.
   const reload = async () => {
@@ -165,15 +166,15 @@ export function ProfileSection({ me }: { me: User }) {
           <Button
             type="button"
             variant="outline"
-            disabled={!form.formState.isDirty}
+            disabled={!formState.isDirty}
             onClick={() => form.reset()}
             className="h-11 rounded-none px-4"
           >
             {tc("discard")}
           </Button>
           <SubmitButton
-            pending={form.formState.isSubmitting}
-            disabled={!form.formState.isDirty}
+            pending={formState.isSubmitting}
+            disabled={!formState.isDirty}
             className="h-11 w-auto px-5 text-sm"
           >
             {tc("saveChanges")}

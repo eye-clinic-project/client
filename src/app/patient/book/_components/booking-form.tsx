@@ -10,7 +10,7 @@ import { CalendarPlusIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { SlotPicker } from "@/components/appointment/slot-picker"
@@ -52,6 +52,7 @@ export function BookingForm({
     resolver: zodResolver(bookingSchema),
     defaultValues: { slotId: "", reason: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   if (isLoading) return <Skeleton className="h-96 w-full rounded-none" />
   if (isError || !doctors) return <ErrorState onRetry={refetch} />
@@ -79,7 +80,7 @@ export function BookingForm({
   const pick = (next: Slot | null) => {
     setSlot(next)
     form.setValue("slotId", next?._id ?? "", {
-      shouldValidate: form.formState.isSubmitted,
+      shouldValidate: formState.isSubmitted,
     })
   }
 
@@ -143,9 +144,9 @@ export function BookingForm({
                 doctorId={doctor._id}
                 value={slot}
                 onChange={pick}
-                invalid={Boolean(form.formState.errors.slotId)}
+                invalid={Boolean(formState.errors.slotId)}
               />
-              <FormFieldError error={form.formState.errors.slotId} />
+              <FormFieldError error={formState.errors.slotId} />
               <TextareaField
                 control={form.control}
                 name="reason"
@@ -188,10 +189,7 @@ export function BookingForm({
                   : t("pickTime")}
               </p>
               {error && <FormAlert>{error}</FormAlert>}
-              <SubmitButton
-                pending={form.formState.isSubmitting}
-                disabled={!slot}
-              >
+              <SubmitButton pending={formState.isSubmitting} disabled={!slot}>
                 {t("confirm")}
               </SubmitButton>
             </Panel>

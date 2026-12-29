@@ -15,7 +15,13 @@ import { ArrowLeftIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { Controller, useForm, useWatch, type FieldPath } from "react-hook-form"
+import {
+  Controller,
+  useForm,
+  useWatch,
+  type FieldPath,
+  useFormState,
+} from "react-hook-form"
 
 import { GoogleButton } from "@/components/auth/google-button"
 import { FileDrop } from "@/components/form/file-drop"
@@ -71,6 +77,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
     resolver: zodResolver(signUpSchema),
     defaultValues: DEFAULTS,
   })
+  const formState = useFormState({ control: form.control })
   const role = useWatch({ control: form.control, name: "role" })
   const isDoctor = role === "doctor"
 
@@ -104,7 +111,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
       aria-pressed={role === value}
       onClick={() => {
         form.setValue("role", value, {
-          shouldValidate: form.formState.isSubmitted,
+          shouldValidate: formState.isSubmitted,
         })
         setStep("account")
       }}
@@ -266,7 +273,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
             {t("signUp.continue")}
           </Button>
         ) : (
-          <SubmitButton pending={form.formState.isSubmitting}>
+          <SubmitButton pending={formState.isSubmitting}>
             {t("signUp.submit")}
           </SubmitButton>
         )}
@@ -300,7 +307,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
             )}
           />
           <FormAlert tone="info">{t("signUp.licenseNote")}</FormAlert>
-          <SubmitButton pending={form.formState.isSubmitting}>
+          <SubmitButton pending={formState.isSubmitting}>
             {t("signUp.submit")}
           </SubmitButton>
           <button

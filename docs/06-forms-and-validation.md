@@ -62,7 +62,10 @@ Export `z.input<typeof schema>` as `XxxInput` for `useForm` and default values.
 
 - Default values for every field (controlled inputs, no `undefined` warnings).
 - Show server errors in a `FormAlert` using `useErrorText()`.
-- Disable/indicate submit with `SubmitButton pending={form.formState.isSubmitting}`.
+- Disable/indicate submit with `SubmitButton pending={formState.isSubmitting}`, with
+  `const formState = useFormState({ control: form.control })`. Do not read
+  `form.formState`: `form` never changes identity, so the React Compiler may keep
+  showing an old value.
 - Success → `toast.success(t(...))` and navigate or reset.
 - Dates: `<input type="date|datetime-local">` gives local strings; convert to ISO
   in the schema transform.

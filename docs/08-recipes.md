@@ -27,11 +27,11 @@ touch, in order.
 1. Create `app/<role>/<path>/page.tsx` (server, thin):
    ```tsx
    import { pageMetadata } from "@/lib/i18n/metadata"
-   import { ThingView } from "./thing-view"
+   import { ThingView } from "./_components/thing-view"
    export const generateMetadata = pageMetadata("thing")
    export default function ThingPage() { return <ThingView /> }
    ```
-2. Create `thing-view.tsx` with `"use client"`; use `PageHeader`, `Panel`,
+2. Create `_components/thing-view.tsx` with `"use client"`; use `PageHeader`, `Panel`,
    loading/empty/error states, and the query hooks from `services/`.
 3. Add `"thing"` to `i18n/messages/en/meta.json` **and** `i18n/messages/ar/meta.json`.
 4. Add a nav item in the role shell (`components/layout/<role>-shell.tsx`) and a
@@ -86,7 +86,8 @@ touch, in order.
 
 1. `Role` in `types/api.ts`; `profileSchema` role enum.
 2. `ROLE_HOME` in `lib/auth/constants.ts` (proxy picks it up automatically).
-3. `app/<role>/layout.tsx` with `requireRole("<role>")` and a shell.
+3. `app/<role>/layout.tsx` with `requireRole("<role>")` inside `<Suspense>`, and a shell
+   (copy `app/patient/layout.tsx`).
 4. `notificationRoute` fallbacks; any `Record<Role, …>` the compiler flags.
 
 ## R9. Add a shadcn component

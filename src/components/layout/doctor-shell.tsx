@@ -21,6 +21,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useEffect, type ReactNode } from "react"
 
+import { PageSkeleton } from "@/components/page/page-skeleton"
 import { useListAnalysesQuery } from "@/services/analysis.service"
 import { useListMyAppointmentsQuery } from "@/services/appointment.service"
 import { useListConversationsQuery } from "@/services/chat.service"
@@ -172,7 +173,7 @@ export function DoctorShell({
       banner={banner}
     >
       <LicenseDraftUploader email={profile.email} verification={verification} />
-      {blocked ? null : children}
+      {blocked ? <PageSkeleton /> : children}
     </SidebarShell>
   )
 }

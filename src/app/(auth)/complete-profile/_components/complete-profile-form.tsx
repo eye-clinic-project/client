@@ -13,14 +13,14 @@ import { useRouter } from "next/navigation"
 import { signOut, useSession } from "next-auth/react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 
 import { FormAlert } from "@/components/form/form-alert"
 import { SubmitButton } from "@/components/form/submit-button"
 import { TextField } from "@/components/form/text-field"
 import { completeProfileSchema } from "@/validation/auth.schema"
 
-export default function CompleteProfilePage() {
+export function CompleteProfileForm() {
   const router = useRouter()
   const t = useTranslations("auth")
   const tc = useTranslations("common")
@@ -30,6 +30,7 @@ export default function CompleteProfilePage() {
     resolver: zodResolver(completeProfileSchema),
     defaultValues: { city: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async ({ city }) => {
     setError(null)
@@ -59,7 +60,7 @@ export default function CompleteProfilePage() {
         label={t("fields.city")}
         autoComplete="address-level2"
       />
-      <SubmitButton pending={form.formState.isSubmitting}>
+      <SubmitButton pending={formState.isSubmitting}>
         {t("complete.submit")}
       </SubmitButton>
       <button

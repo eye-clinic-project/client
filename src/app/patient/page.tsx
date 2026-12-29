@@ -3,7 +3,7 @@
 import { requireRole } from "@/lib/auth/require-role"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-import { PatientHome } from "./patient-home"
+import { PatientHome } from "./_components/patient-home"
 
 export const generateMetadata = pageMetadata("home")
 

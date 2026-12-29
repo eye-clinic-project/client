@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 
 import { FormAlert } from "@/components/form/form-alert"
 import { OtpField } from "@/components/form/otp-field"
@@ -32,6 +32,7 @@ export function ResetPasswordForm({ defaultEmail }: { defaultEmail: string }) {
       confirmPassword: "",
     },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (payload) => {
     setError(null)
@@ -78,7 +79,7 @@ export function ResetPasswordForm({ defaultEmail }: { defaultEmail: string }) {
         type="password"
         autoComplete="new-password"
       />
-      <SubmitButton pending={form.formState.isSubmitting}>
+      <SubmitButton pending={formState.isSubmitting}>
         {t("reset.submit")}
       </SubmitButton>
       <Link

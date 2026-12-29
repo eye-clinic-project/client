@@ -2,7 +2,7 @@
 
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-import { VisitsView } from "./visits-view"
+import { VisitsView } from "./_components/visits-view"
 
 export const generateMetadata = pageMetadata("visits")
 

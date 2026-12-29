@@ -6,13 +6,13 @@
 
 import { redirect } from "next/navigation"
 
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { pageMetadata } from "@/lib/i18n/metadata"
+import { single, type SearchParams } from "@/lib/search-params"
 
-import { VerifyEmailForm } from "./verify-email-form"
+import { VerifyEmailForm } from "./_components/verify-email-form"
 
 export const generateMetadata = pageMetadata("verifyEmail")
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 export default async function VerifyEmailPage({
   searchParams,
@@ -20,7 +20,14 @@ export default async function VerifyEmailPage({
   searchParams: SearchParams
 }) {
   const params = await searchParams
-  const email = typeof params.email === "string" ? params.email : ""
+  const email = single(params.email) ?? ""
   if (!email) redirect("/sign-up")
-  return <VerifyEmailForm email={email} sendOnMount={params.send === "1"} />
+  return (
+    <FreshOnVisit>
+      <VerifyEmailForm
+        email={email}
+        sendOnMount={single(params.send) === "1"}
+      />
+    </FreshOnVisit>
+  )
 }

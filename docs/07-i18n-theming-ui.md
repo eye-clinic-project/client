@@ -6,7 +6,8 @@
   resolved in `src/i18n/request.ts` via `resolveLanguage()`.
 - The time zone comes from the **`tz` cookie**, written by `AppProviders` from the
   browser; falls back to `Africa/Cairo`.
-- `app/layout.tsx` sets `<html lang dir>`; `directionOf("ar") === "rtl"`.
+- `<html>` is prerendered as English; `LANGUAGE_SCRIPT` in `app/layout.tsx` sets
+  `lang` and `dir` from the cookie before the first paint; `directionOf("ar") === "rtl"`.
 - `UiProvider` (`contexts/ui-context.tsx`) starts with the same value; the request
   layer sends it to the backend as `x-language`.
 - `components/common/language-select.tsx` writes the `language` cookie and calls
@@ -45,7 +46,7 @@ then register it in **both** `index.ts` files.
 
 - `next-themes` with `attribute="class"`, `defaultTheme="system"`.
 - Hotkey **`d`** toggles dark mode when focus is not in an input
-  (`ThemeHotkey` in `components/theme-provider.tsx`).
+  (`ThemeHotkey` in `components/providers/theme-provider.tsx`).
 - Tailwind v4 has no `tailwind.config`; tokens are defined in `app/globals.css`:
   - `:root` / `.dark` hold CSS variables (OKLCH colors),
   - `@theme inline` maps them to utilities (`bg-brand`, `text-warning`, …),

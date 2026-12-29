@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 
 import { FormAlert } from "@/components/form/form-alert"
 import { SubmitButton } from "@/components/form/submit-button"
@@ -16,7 +16,7 @@ import { useErrorText } from "@/lib/i18n/use-error-text"
 import { useForgotPasswordMutation } from "@/services/auth.service"
 import { emailSchema } from "@/validation/auth.schema"
 
-export default function ForgotPasswordPage() {
+export function ForgotPasswordForm() {
   const router = useRouter()
   const t = useTranslations("auth")
   const errorMessage = useErrorText()
@@ -26,6 +26,7 @@ export default function ForgotPasswordPage() {
     resolver: zodResolver(emailSchema),
     defaultValues: { email: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (payload) => {
     setError(null)
@@ -54,7 +55,7 @@ export default function ForgotPasswordPage() {
         type="email"
         autoComplete="email"
       />
-      <SubmitButton pending={form.formState.isSubmitting}>
+      <SubmitButton pending={formState.isSubmitting}>
         {t("forgot.submit")}
       </SubmitButton>
       <Link

@@ -2,7 +2,7 @@
 
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-import { PatientReport } from "./patient-report"
+import { PatientReport } from "./_components/patient-report"
 
 export const generateMetadata = pageMetadata("report")
 

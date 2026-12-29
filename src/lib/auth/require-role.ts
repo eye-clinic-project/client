@@ -3,11 +3,11 @@
 import type { Session } from "next-auth"
 import { redirect } from "next/navigation"
 
-import { auth } from "@/auth"
 import type { Role } from "@/types/api"
 import type { SessionProfile } from "@/types/next-auth"
 
 import { ROLE_HOME, SIGN_IN_ROUTE } from "./constants"
+import { getSession } from "./session"
 
 type UsableSession = Session & { profile: SessionProfile; accessToken: string }
 
@@ -27,7 +27,7 @@ function hasUsableSession(session: Session | null): session is UsableSession {
  * - Signed in with another role    → that role's home
  */
 export async function requireRole(role: Role): Promise<SessionProfile> {
-  const session = await auth()
+  const session = await getSession()
 
   if (!hasUsableSession(session)) redirect(SIGN_IN_ROUTE)
 

@@ -41,7 +41,7 @@ export function ChatView({
 }: {
   role: Exclude<Role, "admin">
   selfId: string
-  basePath: string
+  basePath: "/doctor/messages" | "/patient/messages"
   initialConversationId?: string
   startWithUserId?: string
 }) {

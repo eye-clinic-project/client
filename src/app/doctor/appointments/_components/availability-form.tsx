@@ -4,7 +4,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
-import { useForm, useWatch } from "react-hook-form"
+import { useForm, useWatch, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { SelectField } from "@/components/form/select-field"
@@ -38,6 +38,7 @@ export function AvailabilityForm({
       breakMinutes: "0",
     } satisfies AvailabilityInput,
   })
+  const formState = useFormState({ control: form.control })
   const values = useWatch({ control: form.control }) as AvailabilityInput
   const count = countSlots(values)
 
@@ -109,7 +110,7 @@ export function AvailabilityForm({
         {t("creates", { count })}
       </span>
       <SubmitButton
-        pending={form.formState.isSubmitting}
+        pending={formState.isSubmitting}
         disabled={count === 0}
         className="h-11 w-auto px-5 text-sm"
       >

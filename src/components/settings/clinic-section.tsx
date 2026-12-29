@@ -4,7 +4,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { SubmitButton } from "@/components/form/submit-button"
@@ -34,6 +34,7 @@ export function ClinicSection({ clinic }: { clinic: DoctorClinic }) {
     resolver: zodResolver(clinicSchema),
     defaultValues: defaults,
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (body) => {
     try {
@@ -86,15 +87,15 @@ export function ClinicSection({ clinic }: { clinic: DoctorClinic }) {
           <Button
             type="button"
             variant="outline"
-            disabled={!form.formState.isDirty}
+            disabled={!formState.isDirty}
             onClick={() => form.reset()}
             className="h-11 rounded-none px-4"
           >
             {tc("discard")}
           </Button>
           <SubmitButton
-            pending={form.formState.isSubmitting}
-            disabled={!form.formState.isDirty}
+            pending={formState.isSubmitting}
+            disabled={!formState.isDirty}
             className="h-11 w-auto px-5 text-sm"
           >
             {t("save")}

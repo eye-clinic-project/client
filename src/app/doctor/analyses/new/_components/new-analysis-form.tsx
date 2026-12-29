@@ -11,7 +11,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { Controller, useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { ImagePreview } from "@/components/common/image-preview"
@@ -56,6 +56,7 @@ export function NewAnalysisForm({
       image: [],
     },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (body) => {
     setError(null)
@@ -72,7 +73,7 @@ export function NewAnalysisForm({
     <div className="flex flex-col gap-6">
       <PageHeader title={t("title")} description={t("lead")} />
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <Panel id="new-analysis" title={t("section")}>
+        <Panel title={t("section")}>
           <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
             {error && <FormAlert>{error}</FormAlert>}
             <Controller
@@ -167,7 +168,7 @@ export function NewAnalysisForm({
                 {tc("cancel")}
               </Link>
               <SubmitButton
-                pending={form.formState.isSubmitting}
+                pending={formState.isSubmitting}
                 className="h-11 w-auto px-5 text-sm"
               >
                 {t("submit")}

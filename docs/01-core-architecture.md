@@ -22,7 +22,7 @@ to the user as-is (they are already localized through the `x-language` header).
 
 | Concern | Library | Where |
 |---------|---------|-------|
-| Framework | Next.js 16.4 (App Router), React 19.3 | `app/` |
+| Framework | Next.js 16.5 (App Router, Cache Components, React Compiler), React 19.3 | `app/` |
 | Language | TypeScript (strict), path alias `@/*` → repo root | `tsconfig.json` |
 | Session | Auth.js / `next-auth` v5 (JWT strategy) | `auth.ts`, `proxy.ts`, `lib/auth/` |
 | Server data | `fetch` + small query cache (`lib/query`) | `src/services/` |
@@ -32,7 +32,7 @@ to the user as-is (they are already localized through the `x-language` header).
 | i18n | `next-intl` | `src/i18n/` (request config + messages), `src/lib/i18n/` |
 | Forms | `react-hook-form` + `zod` v4 | `validation/`, `components/form/` |
 | UI | Tailwind CSS v4, shadcn/ui on `@base-ui/react`, `lucide-react`, `sonner` | `components/ui/`, `app/globals.css` |
-| Theme | `next-themes` | `components/theme-provider.tsx` |
+| Theme | `next-themes` | `components/providers/theme-provider.tsx` |
 
 ## 1.3 Layered design
 
@@ -42,12 +42,12 @@ flowchart TD
     P[proxy.ts<br/>role & auth redirects]
   end
   subgraph Server["Server components"]
-    RL[app/layout.tsx<br/>reads session + locale]
+    RL[app/layout.tsx<br/>static shell, then session + locale]
     LL[app/&lt;role&gt;/layout.tsx<br/>requireRole]
     PG[page.tsx<br/>params, metadata]
   end
   subgraph Client["Client components"]
-    PR[AppProviders<br/>Session · Ui · Query · Chat · Theme · Toaster]
+    PR[AppProviders<br/>Session · Ui · Query · Chat · Toaster]
     SB[SessionBridge<br/>session ⇄ tokenStore]
     V[*-view.tsx / *-form.tsx]
   end
@@ -88,7 +88,8 @@ Rules that hold across the codebase:
 │   ├── app/                      Routes (App Router)
 │   │   ├── (auth)/               Sign-in, sign-up, verify, reset (public)
 │   │   ├── admin/ doctor/ patient/   Role areas
-│   │   ├── open/                 Push-notification landing page
+│   │   ├── <route>/_components/  Components only that route uses
+│   │   ├── open/route.ts         Push-notification landing URL (redirects)
 │   │   └── api/auth/[...nextauth]/route.ts   Auth.js HTTP handlers
 │   ├── auth.ts                   Auth.js config: providers, jwt/session callbacks
 │   ├── proxy.ts                  Request gate (Next.js 16 name for middleware)
@@ -107,7 +108,7 @@ Rules that hold across the codebase:
 │   │   ├── api/                  fetch wrapper (request.ts), serverApi, errors, protected files
 │   │   ├── query/                Request cache: QueryClient, defineQuery/defineMutation, provider
 │   │   ├── socket/               Chat socket singleton, provider, useChat hook
-│   │   ├── auth/                 constants, requireRole, tokenStore, rotate, expiry, sign-in errors
+│   │   ├── auth/                 constants, getSession, requireRole, tokenStore, rotate, expiry, sign-in errors
 │   │   ├── i18n/                 language helpers, label hooks, validation messages
 │   │   ├── dates.ts, format.ts   Pure date/formatting helpers
 │   │   ├── env.ts                Validated public env
@@ -117,6 +118,7 @@ Rules that hold across the codebase:
 │   │   └── messages/{en,ar}/     Translation JSON per namespace
 │   ├── validation/               Zod schemas per domain
 │   └── types/                    API contract + next-auth augmentation
+├── scripts/                      folder-docs.mjs: keeps the folder READMEs up to date
 ├── docs/                         This documentation
 └── public/firebase-messaging-sw.js   FCM service worker
 ```
@@ -128,11 +130,11 @@ Follow a doctor opening `/doctor/analyses`:
 1. **`proxy.ts`** runs. `auth()` decodes the session cookie. The doctor is signed
    in and `/doctor` belongs to their role → `NextResponse.next()`.
    (Wrong role → redirect to own home. Signed out → `/sign-in?callbackUrl=…`.)
-2. **`app/layout.tsx`** (server) loads the session and locale in parallel, sets
-   `<html lang dir>`, wraps everything in `NextIntlClientProvider` and
-   `AppProviders`.
+2. **`app/layout.tsx`** (server) sends the prerendered shell (`AppSplash`) at once.
+   Behind `<Suspense>` it loads the session and locale in parallel and wraps
+   everything in `NextIntlClientProvider` and `AppProviders` (doc 10).
 3. **`AppProviders`** (client) seeds `tokenStore`
-   with the session's access token, mounts `SessionProvider`, `UiProvider`, `QueryProvider`, `ChatProvider`, `ThemeProvider`,
+   with the session's access token, mounts `SessionProvider`, `UiProvider`, `QueryProvider`, `ChatProvider`,
    `SessionBridge` and the toaster.
 4. **`app/doctor/layout.tsx`** (server) calls `requireRole("doctor")` (second line
    of defense), mounts `ChatSocketProvider`, `PushRegistrar`, and `DoctorShell`.

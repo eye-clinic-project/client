@@ -1,5 +1,7 @@
 "use client"
 
+/** Buttons and dialogs to approve, reject or (de)activate a doctor. */
+
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useForm } from "react-hook-form"

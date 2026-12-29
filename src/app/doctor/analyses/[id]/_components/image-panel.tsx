@@ -41,7 +41,6 @@ export function ImagePanel({ analysis }: { analysis: Analysis }) {
 
   return (
     <Panel
-      id="image"
       title={t("image")}
       action={
         <div

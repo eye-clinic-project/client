@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { Controller, useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FileDrop } from "@/components/form/file-drop"
@@ -40,6 +40,7 @@ export function LicenseForm({
       documents: [] as File[],
     },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (body) => {
     setError(null)
@@ -108,7 +109,7 @@ export function LicenseForm({
           </Button>
         )}
         <SubmitButton
-          pending={form.formState.isSubmitting}
+          pending={formState.isSubmitting}
           className="h-11 w-auto px-5 text-sm"
         >
           {t("submit")}

@@ -1,9 +1,10 @@
 /** /patient/book?doctor=<id> — book an appointment. `doctor` preselects one of my doctors. */
 
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { pageMetadata } from "@/lib/i18n/metadata"
 import { single, type SearchParams } from "@/lib/search-params"
 
-import { BookingForm } from "./booking-form"
+import { BookingForm } from "./_components/booking-form"
 
 export const generateMetadata = pageMetadata("book")
 
@@ -13,5 +14,9 @@ export default async function BookPage({
   searchParams: SearchParams
 }) {
   const params = await searchParams
-  return <BookingForm initialDoctorId={single(params.doctor) ?? null} />
+  return (
+    <FreshOnVisit>
+      <BookingForm initialDoctorId={single(params.doctor) ?? null} />
+    </FreshOnVisit>
+  )
 }

@@ -13,3 +13,10 @@ export function resolveLanguage(value: string | undefined | null): Language {
 export function directionOf(language: Language) {
   return language === "ar" ? "rtl" : "ltr"
 }
+
+/**
+ * Inline script for the root layout. The prerendered <html> is always English/ltr
+ * because the static shell can't read cookies; this corrects lang and dir before
+ * the browser paints, so Arabic users never see the page flip direction.
+ */
+export const LANGUAGE_SCRIPT = `try{if(/(?:^|; )language=ar(?:;|$)/.test(document.cookie)){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}`

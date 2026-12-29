@@ -1,8 +1,9 @@
 /** /patient/appointments/[id] — one visit, with cancel/reschedule requests. */
 
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { pageMetadata } from "@/lib/i18n/metadata"
 
-import { VisitDetail } from "./visit-detail"
+import { VisitDetail } from "./_components/visit-detail"
 
 export const generateMetadata = pageMetadata("visit")
 
@@ -12,5 +13,9 @@ export default async function VisitPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  return <VisitDetail id={id} />
+  return (
+    <FreshOnVisit>
+      <VisitDetail id={id} />
+    </FreshOnVisit>
+  )
 }

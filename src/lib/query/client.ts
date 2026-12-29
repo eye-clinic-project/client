@@ -129,10 +129,6 @@ export class QueryClient {
     }
   }
 
-  /**
-   * Registers how to load `key` and loads it unless it is cached (or `force`).
-   * Resolves when done; never rejects (errors land in the state).
-   */
   fetch<T>(
     key: string,
     run: () => Promise<T>,

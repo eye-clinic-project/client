@@ -1,5 +1,7 @@
 "use client"
 
+/** Side panels of the patient page: profile details and the doctor's medical notes. */
+
 import { useTranslations } from "next-intl"
 
 import { DetailList, Panel } from "@/components/page/panel"
@@ -20,11 +22,7 @@ export function ProfilePanel({
   const age = ageFrom(patient.dateOfBirth)
 
   return (
-    <Panel
-      id="profile"
-      title={t("detail.profile")}
-      action={<EditButton onClick={onEdit} />}
-    >
+    <Panel title={t("detail.profile")} action={<EditButton onClick={onEdit} />}>
       <DetailList
         items={[
           {

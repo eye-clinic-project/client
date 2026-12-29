@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation"
 import { signIn } from "next-auth/react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 
 import { GoogleButton } from "@/components/auth/google-button"
 import { FormAlert } from "@/components/form/form-alert"
@@ -47,15 +47,16 @@ export function SignInForm({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: defaultEmail, password: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (values) => {
     setError(null)
     const result = await signIn("credentials", { ...values, redirect: false })
 
     if (!result?.error) {
-      router.replace(callbackUrl ?? "/")
-      // Re-render server components with the new session.
-      router.refresh()
+      // Full page load, not router.replace(): Next.js would keep this page hidden
+      // in memory with the password still in the form.
+      window.location.replace(callbackUrl ?? "/")
       return
     }
 
@@ -104,7 +105,7 @@ export function SignInForm({
         }
       />
 
-      <SubmitButton pending={form.formState.isSubmitting}>
+      <SubmitButton pending={formState.isSubmitting}>
         {t("signIn.submit")}
       </SubmitButton>
 

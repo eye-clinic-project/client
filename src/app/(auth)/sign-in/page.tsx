@@ -12,18 +12,14 @@ import { getTranslations } from "next-intl/server"
 
 import { googleEnabled } from "@/auth"
 import { AuthTabs } from "@/components/auth/auth-tabs"
+import { FreshOnVisit } from "@/components/page/fresh-on-visit"
 import { safeCallbackUrl, signInErrorCode } from "@/lib/auth/sign-in-errors"
 import { pageMetadata } from "@/lib/i18n/metadata"
+import { single, type SearchParams } from "@/lib/search-params"
 
-import { SignInForm } from "./sign-in-form"
+import { SignInForm } from "./_components/sign-in-form"
 
 export const generateMetadata = pageMetadata("signIn")
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
-
-function single(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value
-}
 
 export default async function SignInPage({
   searchParams,
@@ -44,7 +40,7 @@ export default async function SignInPage({
         : null
 
   return (
-    <>
+    <FreshOnVisit>
       <AuthTabs active="sign-in" />
       <SignInForm
         googleEnabled={googleEnabled}
@@ -53,6 +49,6 @@ export default async function SignInPage({
         notice={notice}
         initialError={signInErrorCode(single(params.error))}
       />
-    </>
+    </FreshOnVisit>
   )
 }

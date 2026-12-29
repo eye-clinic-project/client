@@ -10,8 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { LockIcon } from "lucide-react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
-import { Controller, useForm, useWatch } from "react-hook-form"
+import { useId, useState } from "react"
+import { Controller, useForm, useWatch, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FormAlert } from "@/components/form/form-alert"
@@ -71,6 +71,8 @@ function ReviewFormBody({
 }) {
   const t = useTranslations("analyses.review")
   const errorText = useErrorText()
+  const agreeLabelId = useId()
+  const gradeLabelId = useId()
   const labels = useAnalysisLabels()
   const [saveReview] = useSaveReviewMutation()
   const [createReport] = useCreateReportMutation()
@@ -90,6 +92,7 @@ function ReviewFormBody({
         : "",
     },
   })
+  const formState = useFormState({ control: form.control })
   const level = useWatch({ control: form.control, name: "confirmedLevel" })
 
   const onSubmit = form.handleSubmit(async (body) => {
@@ -136,7 +139,6 @@ function ReviewFormBody({
 
   return (
     <Panel
-      id="review"
       title={t("yourReview")}
       action={
         <span className="inline-flex items-center gap-1.5 text-xs text-subtle">
@@ -154,12 +156,12 @@ function ReviewFormBody({
             name="aiResultConfirmed"
             render={({ field, fieldState }) => (
               <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium" id="agree-label">
+                <span className="text-sm font-medium" id={agreeLabelId}>
                   {t("agree")}
                 </span>
                 <div
                   role="group"
-                  aria-labelledby="agree-label"
+                  aria-labelledby={agreeLabelId}
                   className="grid grid-cols-2 gap-2"
                 >
                   <button
@@ -188,12 +190,12 @@ function ReviewFormBody({
             name="confirmedLevel"
             render={({ field, fieldState }) => (
               <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium" id="grade-label">
+                <span className="text-sm font-medium" id={gradeLabelId}>
                   {t("grade")}
                 </span>
                 <div
                   role="group"
-                  aria-labelledby="grade-label"
+                  aria-labelledby={gradeLabelId}
                   className="grid grid-cols-2 gap-2 sm:grid-cols-5"
                 >
                   {LEVELS.map((value) => (
@@ -256,7 +258,7 @@ function ReviewFormBody({
               <Button
                 type="submit"
                 variant="outline"
-                disabled={form.formState.isSubmitting}
+                disabled={formState.isSubmitting}
                 onClick={() => setIntent("save")}
                 className="h-11 rounded-none px-4"
               >
@@ -264,7 +266,7 @@ function ReviewFormBody({
               </Button>
               <Button
                 type="submit"
-                disabled={form.formState.isSubmitting}
+                disabled={formState.isSubmitting}
                 onClick={() => setIntent("report")}
                 className="h-11 rounded-none px-5"
               >

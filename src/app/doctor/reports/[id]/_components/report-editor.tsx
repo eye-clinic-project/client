@@ -17,7 +17,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { PdfPreview } from "@/components/common/pdf-preview"
@@ -79,6 +79,7 @@ function ReportEditorBody({ report }: { report: Report }) {
       recommendations: report.recommendations ?? "",
     },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (body) => {
     setError(null)
@@ -97,7 +98,7 @@ function ReportEditorBody({ report }: { report: Report }) {
     { label: t("reqNotes"), done: Boolean(review?.notes) },
     { label: t("reqPdf"), done: report.hasPdf },
   ]
-  const ready = checks.every((check) => check.done) && !form.formState.isDirty
+  const ready = checks.every((check) => check.done) && !formState.isDirty
 
   return (
     <div className="flex flex-col gap-6">
@@ -164,7 +165,7 @@ function ReportEditorBody({ report }: { report: Report }) {
       </header>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <Panel id="report-content" title={t("content")} bodyClassName="gap-5">
+        <Panel title={t("content")} bodyClassName="gap-5">
           <ol
             aria-label={t("requirements")}
             className="flex flex-col gap-2 border border-border bg-surface p-3"
@@ -246,7 +247,7 @@ function ReportEditorBody({ report }: { report: Report }) {
                   {t("deleteDraft")}
                 </button>
                 <SubmitButton
-                  pending={form.formState.isSubmitting}
+                  pending={formState.isSubmitting}
                   className="h-11 w-auto px-5 text-sm"
                 >
                   {t("save")}

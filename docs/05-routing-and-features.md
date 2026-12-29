@@ -56,7 +56,7 @@ Every route follows the same split:
 ```tsx
 // app/doctor/analyses/[id]/page.tsx  — server, thin
 import { pageMetadata } from "@/lib/i18n/metadata"
-import { AnalysisReview } from "./analysis-review"
+import { AnalysisReview } from "./_components/analysis-review"
 
 export const generateMetadata = pageMetadata("analysis")   // key in i18n/messages/*/meta.json
 
@@ -69,12 +69,14 @@ export default async function AnalysisPage({
 ```
 
 ```tsx
-// app/doctor/analyses/[id]/analysis-review.tsx — "use client", owns data + UI
+// app/doctor/analyses/[id]/_components/analysis-review.tsx — "use client", owns data + UI
 ```
 
+- A page that reads `params` or `searchParams` needs a `loading.tsx` beside it, and
+  `FreshOnVisit` if it holds a form or dialog (doc 10).
 - `params` and `searchParams` are **Promises** — always `await` them.
 - Use `single()` from `lib/search-params.ts` to read a query param.
-- Co-locate route-only components next to `page.tsx` (`*-view.tsx`,
+- Put route-only components in the route's `_components/` folder (`*-view.tsx`,
   `*-form.tsx`). Move a component to `components/<feature>/` only when two routes
   share it.
 - Use `components/page/*` for structure: `PageHeader`, `Panel`, `TabBar`,

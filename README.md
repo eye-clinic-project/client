@@ -1,6 +1,6 @@
 # RetinaCare — client
 
-Next.js 16 (App Router) front end for RetinaCare.
+Next.js 16.5 (App Router) front end for RetinaCare.
 
 ```bash
 npm install
@@ -21,8 +21,12 @@ src/
   i18n/         next-intl request config + messages/{en,ar}
   validation/   Zod schemas
   types/        API contract
+scripts/        development scripts
 docs/           architecture & maintenance guides — start at docs/README.md
 public/         static files, FCM service worker
 ```
+
+Every folder under `src/` has a `README.md` that lists its files. After adding, renaming or
+removing files, run `npm run docs:folders` to update the lists.
 
 Add shadcn components with `npx shadcn@latest add <name>` (they land in `src/components/ui`).

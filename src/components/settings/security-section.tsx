@@ -9,7 +9,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FormAlert } from "@/components/form/form-alert"
@@ -110,6 +110,7 @@ function ResetPasswordDialog({
     resolver: zodResolver(passwordChangeSchema),
     defaultValues: { code: "", password: "", confirmPassword: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async ({ code, password }) => {
     setError(null)
@@ -151,7 +152,7 @@ function ResetPasswordDialog({
             type="password"
             autoComplete="new-password"
           />
-          <SubmitButton pending={form.formState.isSubmitting}>
+          <SubmitButton pending={formState.isSubmitting}>
             {ta("reset.submit")}
           </SubmitButton>
         </form>

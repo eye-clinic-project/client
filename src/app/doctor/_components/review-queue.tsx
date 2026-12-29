@@ -1,5 +1,7 @@
 "use client"
 
+/** Dashboard list of recent analyses, with filter buttons. */
+
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useState, type ReactNode } from "react"

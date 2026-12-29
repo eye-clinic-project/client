@@ -8,7 +8,7 @@ Auth is the most delicate part of the client. Read this fully before touching
 
 The backend issues an **access token** (short-lived JWT) and a **refresh token**
 (~15 days). Auth.js stores both, plus a cached user profile, inside its own
-**encrypted JWT session cookie**. Server code reads them with `auth()`. Client code
+**encrypted JWT session cookie**. Server components read the session with `getSession()` (`lib/auth/session.ts`). Client code
 only ever sees the access token through `session.accessToken`, which
 `SessionBridge` copies into the in-memory **`tokenStore`**. Refreshing happens on
 the server inside the Auth.js `jwt` callback; the client asks for it by calling

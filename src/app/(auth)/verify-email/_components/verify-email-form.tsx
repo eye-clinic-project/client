@@ -8,7 +8,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FormAlert } from "@/components/form/form-alert"
@@ -44,6 +44,7 @@ export function VerifyEmailForm({
     resolver: zodResolver(verifyEmailSchema),
     defaultValues: { email, code: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const resend = async () => {
     try {
@@ -106,7 +107,7 @@ export function VerifyEmailForm({
 
       <OtpField control={form.control} name="code" srOnlyLabel />
 
-      <SubmitButton pending={form.formState.isSubmitting}>
+      <SubmitButton pending={formState.isSubmitting}>
         {t("submit")}
       </SubmitButton>
 

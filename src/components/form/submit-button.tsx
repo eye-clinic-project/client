@@ -1,4 +1,4 @@
-/** Form submit button with a spinner. Pass `pending={form.formState.isSubmitting}`. */
+/** Form submit button with a spinner. Pass `pending={formState.isSubmitting}` from `useFormState()`. */
 
 import { Loader2Icon } from "lucide-react"
 import type { ComponentProps } from "react"

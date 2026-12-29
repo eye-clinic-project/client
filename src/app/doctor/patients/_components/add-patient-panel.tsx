@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { XIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { FormAlert } from "@/components/form/form-alert"
@@ -34,6 +34,7 @@ export function AddPatientPanel({
     resolver: zodResolver(createPatientSchema),
     defaultValues: EMPTY_PATIENT,
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (payload) => {
     setError(null)
@@ -80,7 +81,7 @@ export function AddPatientPanel({
             {tc("cancel")}
           </Button>
           <SubmitButton
-            pending={form.formState.isSubmitting}
+            pending={formState.isSubmitting}
             className="h-11 w-auto px-5 text-sm"
           >
             {t("create")}

@@ -7,6 +7,8 @@
  * /open (push clicks).
  */
 
+import type { Route } from "next"
+
 import type { NotificationType, Role } from "@/types/api"
 
 type Rule = {
@@ -99,6 +101,9 @@ function fallback(
 }
 
 /**
+ * The paths are built at run time from backend links, so TypeScript can't check
+ * them against the real routes: when you rename a route, update RULES and fallback().
+ *
  * @param role        current user's role
  * @param link        backend link (absolute URLs are reduced to their path)
  * @param type        notification type, used for the fallback
@@ -109,13 +114,13 @@ export function notificationRoute(
   link?: string | null,
   type?: NotificationType,
   resourceId?: string | null
-): string {
+): Route {
   const path = link ? link.replace(/^https?:\/\/[^/]+/, "") : ""
   for (const rule of RULES) {
     const match = rule.pattern.exec(path)
     if (match) {
       const route = rule.route(role, match[1] ?? "")
-      if (route) return route
+      if (route) return route as Route
     }
   }
   if (
@@ -123,6 +128,6 @@ export function notificationRoute(
     path.startsWith(`/${role}`) &&
     !path.startsWith(`/${role}/me`)
   )
-    return path
-  return fallback(role, type, resourceId)
+    return path as Route
+  return fallback(role, type, resourceId) as Route
 }

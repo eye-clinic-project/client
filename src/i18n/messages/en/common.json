@@ -47,6 +47,9 @@
   "rateLimited": "Too many attempts. Please wait a moment and try again.",
   "loadFailed": "We couldn't load this. Please try again.",
   "notFound": "We couldn't find that.",
+  "notFoundTitle": "Page not found",
+  "notFoundLead": "The page may have moved, or the link is wrong.",
+  "goHome": "Go to home",
   "eye": {
     "left": "Left eye",
     "right": "Right eye",

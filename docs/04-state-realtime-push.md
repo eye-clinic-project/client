@@ -90,7 +90,7 @@ Backend notifications carry an API-style `link` (e.g. `/analysis/123`).
 `lib/notification-link.ts → notificationRoute(role, link, type, resourceId)` turns
 it into a client route for the current role, with a per-type fallback.
 
-`app/open/page.tsx` is the landing page for push clicks: it signs the user in if
+`app/open/route.ts` is the landing URL for push clicks: it signs the user in if
 needed (keeping `callbackUrl`) and then redirects with `notificationRoute`.
 
 When the backend adds a new link shape or notification type, add a `RULES` entry

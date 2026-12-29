@@ -12,7 +12,7 @@ import { ExternalLinkIcon, RotateCcwIcon, Trash2Icon } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { StatusChip } from "@/components/common/status-chip"
@@ -70,11 +70,10 @@ export function AnalysisReview({ id }: { id: string }) {
   // After Stage 1 the doctor either sends the image to Stage 2 or skips it and
   // writes the report. The review form opens once one of those is done.
   const [skippedStage2, setSkippedStage2] = useState(false)
+  const reviewRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (skippedStage2)
-      document
-        .getElementById("review")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+      reviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [skippedStage2])
 
   if (isLoading) return <Skeleton className="h-96 w-full rounded-none" />
@@ -191,13 +190,15 @@ export function AnalysisReview({ id }: { id: string }) {
             onSkip={() => setSkippedStage2(true)}
           />
           {showReview && (
-            <ReviewForm
-              analysis={analysis}
-              report={report}
-              onReport={(reportId) =>
-                router.push(`/doctor/reports/${reportId}`)
-              }
-            />
+            <div ref={reviewRef} className="scroll-mt-20">
+              <ReviewForm
+                analysis={analysis}
+                report={report}
+                onReport={(reportId) =>
+                  router.push(`/doctor/reports/${reportId}`)
+                }
+              />
+            </div>
           )}
           <HistoryPanel analysis={analysis} />
         </div>

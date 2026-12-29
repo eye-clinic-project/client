@@ -1,9 +1,11 @@
 "use client"
 
+/** Dialogs that ask the doctor to cancel or move a visit. */
+
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
+import { useForm, useFormState } from "react-hook-form"
 import { toast } from "sonner"
 
 import { SlotPicker } from "@/components/appointment/slot-picker"
@@ -73,6 +75,7 @@ export function CancelDialog({
     resolver: zodResolver(cancelRequestSchema),
     defaultValues: { reason: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async ({ reason }) => {
     setError(null)
@@ -100,7 +103,7 @@ export function CancelDialog({
           rows={3}
         />
         <SubmitButton
-          pending={form.formState.isSubmitting}
+          pending={formState.isSubmitting}
           className="bg-danger hover:bg-danger/90"
         >
           {t("cancel")}
@@ -128,6 +131,7 @@ export function RescheduleDialog({
     resolver: zodResolver(rescheduleRequestSchema),
     defaultValues: { slotId: "", reason: "patient_request" as const, note: "" },
   })
+  const formState = useFormState({ control: form.control })
 
   const onSubmit = form.handleSubmit(async (body) => {
     setError(null)
@@ -152,16 +156,16 @@ export function RescheduleDialog({
           <SlotPicker
             doctorId={appointment.doctor._id}
             value={slot}
-            invalid={Boolean(form.formState.errors.slotId)}
+            invalid={Boolean(formState.errors.slotId)}
             onChange={(next) => {
               setSlot(next)
               form.setValue("slotId", next?._id ?? "", {
-                shouldValidate: form.formState.isSubmitted,
+                shouldValidate: formState.isSubmitted,
               })
             }}
           />
         )}
-        <FormFieldError error={form.formState.errors.slotId} />
+        <FormFieldError error={formState.errors.slotId} />
         <SelectField
           control={form.control}
           name="reason"
@@ -184,7 +188,7 @@ export function RescheduleDialog({
           label={t("rescheduleNote")}
           rows={2}
         />
-        <SubmitButton pending={form.formState.isSubmitting}>
+        <SubmitButton pending={formState.isSubmitting}>
           {t("reschedule")}
         </SubmitButton>
       </form>

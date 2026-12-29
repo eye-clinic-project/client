@@ -5,7 +5,7 @@
  * - DetailList: label/value rows (definition list)
  */
 
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -22,13 +22,19 @@ export function Panel({
   children: ReactNode
   className?: string
   bodyClassName?: string
+  /** Anchor for links like `/doctor/settings#clinic`. */
   id?: string
 }) {
-  const headingId = id ? `${id}-title` : undefined
+  // Generated: hidden pages stay in the DOM, so fixed ids could appear twice.
+  const headingId = useId()
   return (
     <section
-      aria-labelledby={headingId}
-      className={cn("flex flex-col border border-border bg-card", className)}
+      id={id}
+      aria-labelledby={title ? headingId : undefined}
+      className={cn(
+        "flex scroll-mt-20 flex-col border border-border bg-card",
+        className
+      )}
     >
       {(title || action) && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">

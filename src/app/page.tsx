@@ -2,11 +2,11 @@
 
 import { redirect } from "next/navigation"
 
-import { auth } from "@/auth"
 import { ROLE_HOME } from "@/lib/auth/constants"
+import { getSession } from "@/lib/auth/session"
 
 export default async function Page() {
-  const session = await auth()
+  const session = await getSession()
   const role = session?.profile?.role
   redirect(role && session?.accessToken ? ROLE_HOME[role] : "/sign-in")
 }
